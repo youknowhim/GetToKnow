@@ -1,0 +1,329 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base setup */
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+  }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    background: #000;
+    color: #fff;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+}
+
+/* Glass & Noise */
+.glass-panel {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.noise-bg {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 9999; opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius:4px; }
+
+/* 1. FOOD */
+.bg-food { background: #050100; overflow: hidden; }
+.bg-food::before {
+  content: ''; position: absolute; inset: -60%;
+  background:
+    radial-gradient(ellipse 55% 50% at 25% 35%, rgba(249,115,22,0.65) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 60% at 72% 62%, rgba(180,83,9,0.50) 0%, transparent 55%),
+    radial-gradient(ellipse 35% 40% at 55% 85%, rgba(251,191,36,0.40) 0%, transparent 50%);
+  animation: morph-blob 10s ease-in-out infinite alternate;
+}
+.bg-food::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+}
+
+/* 2. CAFE */
+.bg-cafe { background: #030100; overflow: hidden; }
+.bg-cafe::before {
+  content: ''; position: absolute; inset: -60%;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(146,64,14,0.60) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 20% 75%, rgba(120,53,15,0.45) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 35% at 80% 60%, rgba(69,26,3,0.55) 0%, transparent 50%);
+  animation: morph-blob 8s ease-in-out infinite alternate;
+}
+
+/* 3. SKY */
+.bg-sky { background: linear-gradient(to top, #1a0533 0%, #0b001f 40%, #010010 100%); overflow: hidden; }
+.bg-sky::before {
+  content: ''; position: absolute; inset: -60%;
+  background:
+    radial-gradient(ellipse 90% 25% at 50% 105%, rgba(249,115,22,0.35) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 35% at 50% 90%, rgba(190,24,93,0.20) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 50% at 50% 40%, rgba(49,46,129,0.50) 0%, transparent 60%);
+  animation: morph-blob 12s ease-in-out infinite alternate;
+}
+
+/* 4. NATURE */
+.bg-nature { background: #000b0a; overflow: hidden; }
+.bg-nature::before {
+  content: ''; position: absolute; inset: -60%;
+  background:
+    radial-gradient(ellipse 65% 60% at 45% 55%, rgba(6,78,59,0.80) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 75% 25%, rgba(8,145,178,0.35) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 50% at 20% 75%, rgba(5,150,105,0.50) 0%, transparent 50%);
+  animation: morph-blob 11s ease-in-out infinite alternate;
+}
+
+/* 5. RAIN */
+.bg-rain { background: #010306; overflow: hidden; }
+.bg-rain::before {
+  content: ''; position: absolute; inset: -60%;
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 20%, rgba(30,58,95,0.55) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 60% at 15% 65%, rgba(15,23,42,0.70) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(23,37,84,0.50) 0%, transparent 55%);
+  animation: morph-blob 16s ease-in-out infinite alternate;
+}
+
+/* 6. ROMANCE */
+.bg-romance { background: #0d0006; overflow: hidden; }
+.bg-romance::before {
+  content: ''; position: absolute; inset: -60%;
+  background:
+    radial-gradient(ellipse 60% 60% at 38% 48%, rgba(159,18,57,0.70) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 55% at 65% 32%, rgba(190,24,93,0.55) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 40% at 28% 75%, rgba(131,24,67,0.80) 0%, transparent 50%);
+  animation: morph-blob 10s ease-in-out infinite alternate;
+}
+
+/* 7. SPIRITUAL */
+.bg-spiritual { background: #010008; overflow: hidden; }
+.bg-spiritual::before {
+  content: ''; position: absolute; inset: -60%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(30,27,102,0.80) 0%, transparent 40%),
+    radial-gradient(ellipse 40% 60% at 15% 70%, rgba(76,29,149,0.55) 0%, transparent 50%),
+    radial-gradient(ellipse 55% 40% at 82% 28%, rgba(49,46,129,0.60) 0%, transparent 50%);
+  animation: morph-blob 16s ease-in-out infinite alternate;
+}
+
+/* 8. ABSTRACT */
+.bg-abstract { background: #060010; overflow: hidden; }
+.bg-abstract::before {
+  content: ''; position: absolute; inset: -60%;
+  background:
+    radial-gradient(ellipse 55% 55% at 32% 38%, rgba(124,58,237,0.70) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 50% at 66% 62%, rgba(109,40,217,0.80) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 55% 18%, rgba(91,33,182,0.55) 0%, transparent 50%);
+  animation: morph-blob 8s ease-in-out infinite alternate;
+}
+.bg-abstract::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,0.6) 100%);
+}
+
+/* 9. VINYL */
+.bg-vinyl { background: #02000c; overflow: hidden; }
+.bg-vinyl::before {
+  content: ''; position: absolute; inset: -60%;
+  background:
+    radial-gradient(ellipse 50% 60% at 25% 50%, rgba(76,29,149,0.80) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 68% 28%, rgba(124,58,237,0.65) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 50% at 60% 78%, rgba(8,145,178,0.30) 0%, transparent 50%);
+  animation: morph-blob 9s ease-in-out infinite alternate;
+}
+
+/* 10. TRAVEL */
+.bg-travel { background: #040200; overflow: hidden; }
+.bg-travel::before {
+  content: ''; position: absolute; inset: -60%;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 90%, rgba(245,158,11,0.80) 0%, transparent 50%),
+    radial-gradient(ellipse 55% 40% at 28% 55%, rgba(234,88,12,0.50) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 45% at 72% 35%, rgba(180,69,0,0.70) 0%, transparent 50%);
+  animation: morph-blob 13s ease-in-out infinite alternate;
+}
+
+/* 11. CARS */
+.bg-cars { background: #010101; overflow: hidden; }
+.bg-cars::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 30% at 50% 100%, rgba(30,41,59,0.60) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 60% at 10% 50%, rgba(15,23,42,0.40) 0%, transparent 50%);
+}
+
+/* 12. CINEMA */
+.bg-cinema { background: #050000; overflow: hidden; }
+.bg-cinema::before {
+  content: ''; position: absolute; inset: -60%;
+  background:
+    radial-gradient(ellipse 25% 100% at 82% 0%, rgba(127,29,29,0.50) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 20% 75%, rgba(28,25,23,0.80) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 50% at 55% 50%, rgba(69,10,10,0.40) 0%, transparent 50%);
+  animation: morph-blob 10s ease-in-out infinite alternate;
+}
+
+/* 13. COSMIC */
+.bg-cosmic { background: #010005; overflow: hidden; }
+.bg-cosmic::before {
+  content: ''; position: absolute; inset: -60%;
+  background:
+    radial-gradient(ellipse 60% 50% at 38% 42%, rgba(76,29,149,0.55) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 68% 60%, rgba(190,24,93,0.35) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 18% 72%, rgba(30,58,138,0.50) 0%, transparent 50%);
+  animation: morph-blob 14s ease-in-out infinite alternate;
+}
+
+/* 14. SUNRISE */
+.bg-sunrise { background: #040200; overflow: hidden; }
+.bg-sunrise::before {
+  content: ''; position: absolute; inset: -60%;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 105%, rgba(245,158,11,0.80) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 50% at 50% 85%, rgba(249,115,22,0.90) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 65%, rgba(236,72,153,0.35) 0%, transparent 50%);
+  animation: morph-blob 10s ease-in-out infinite alternate;
+}
+
+/* 15. OCEAN */
+.bg-ocean { background: #000807; overflow: hidden; }
+.bg-ocean::before {
+  content: ''; position: absolute; inset: -60%;
+  background:
+    radial-gradient(ellipse 60% 60% at 40% 52%, rgba(14,116,144,0.70) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 72% 30%, rgba(8,145,178,0.40) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 55% at 22% 76%, rgba(14,159,110,0.55) 0%, transparent 50%);
+  animation: morph-blob 12s ease-in-out infinite alternate;
+}
+
+/* LANDING / DEFAULT */
+.bg-landing { background: #010108; overflow: hidden; }
+.bg-landing::before {
+  content: ''; position: absolute; inset: -60%;
+  background:
+    radial-gradient(ellipse 50% 50% at 28% 40%, rgba(99,102,241,0.15) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 45% at 72% 60%, rgba(168,85,247,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 55% at 50% 80%, rgba(30,27,75,0.20) 0%, transparent 50%);
+  animation: morph-blob 13s ease-in-out infinite alternate;
+}
+
+/* KEYFRAMES */
+@keyframes morph-blob {
+  0%   { transform: translate(0%,   0%)  scale(1)    rotate(0deg);  }
+  25%  { transform: translate(5%,  -8%)  scale(1.08) rotate(3deg);  }
+  50%  { transform: translate(-6%,  5%)  scale(0.94) rotate(-4deg); }
+  75%  { transform: translate(8%,   6%)  scale(1.05) rotate(2deg);  }
+  100% { transform: translate(-4%, -5%)  scale(1.02) rotate(-2deg); }
+}
+
+@keyframes float-up {
+  0%   { transform: translateY(110vh) translateX(0); opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.7; }
+  100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
+}
+
+@keyframes rain-fall {
+  0%   { transform: translateY(-5%) rotate(18deg); opacity: 0; }
+  5%   { opacity: 0.5; }
+  95%  { opacity: 0.5; }
+  100% { transform: translateY(115%) rotate(18deg); opacity: 0; }
+}
+
+@keyframes steam-up {
+  0%   { transform: translateY(0) scaleX(1);   opacity: 0.35; }
+  50%  { transform: translateY(-70px) scaleX(1.5); opacity: 0.15; }
+  100% { transform: translateY(-140px) scaleX(0.5); opacity: 0; }
+}
+
+@keyframes headlight-sweep {
+  0%   { transform: translateX(-150%) skewX(-5deg); opacity: 0;   }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { transform: translateX(250%) skewX(-5deg);  opacity: 0;   }
+}
+
+@keyframes spin-vinyl {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50%       { opacity: 1;    transform: scale(1.3); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(1.06); }
+}
+
+@keyframes rotate-ray {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to   { transform: translateX(-50%) rotate(360deg); }
+}
+
+@keyframes projector-flicker {
+  0%, 97%, 100% { opacity: 0.08; }
+  98%  { opacity: 0.14; }
+  99%  { opacity: 0.06; }
+}
+
+@keyframes lightning {
+  0%, 92%, 100% { opacity: 0; }
+  93%, 95%      { opacity: 0.12; }
+  94%           { opacity: 0.04; }
+}
+
+@keyframes caustic {
+  0%   { transform: rotate(0deg)   scaleY(1); opacity: 0.06; }
+  50%  { transform: rotate(180deg) scaleY(1.4); opacity: 0.12; }
+  100% { transform: rotate(360deg) scaleY(1); opacity: 0.06; }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+}
+
+/* Particle utility */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: float-up linear infinite;
+}
+.rain-line {
+  position: absolute;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(147,197,253,0.55), transparent);
+  animation: rain-fall linear infinite;
+}
+.star-dot {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle ease-in-out infinite;
+}
